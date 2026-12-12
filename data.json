@@ -1,0 +1,50 @@
+{
+  "orders": [
+    {
+      "id": "RMXK7SY4P93S9",
+      "phone": "6363643535",
+      "people": 2,
+      "items": {
+        "dosa": 1,
+        "idli": 1,
+        "coffee": 1
+      },
+      "total": 90,
+      "estimatedMinutes": 13,
+      "dishPredictions": {
+        "dosa": {
+          "quantity": 1,
+          "estimatedMinutes": 6,
+          "perUnitMinutes": 6,
+          "source": "restaurant-configured-baseline"
+        },
+        "idli": {
+          "quantity": 1,
+          "estimatedMinutes": 5,
+          "perUnitMinutes": 5,
+          "source": "restaurant-configured-baseline"
+        },
+        "coffee": {
+          "quantity": 1,
+          "estimatedMinutes": 2,
+          "perUnitMinutes": 2,
+          "source": "restaurant-configured-baseline"
+        }
+      },
+      "predictionSource": "restaurant-configured-baseline",
+      "submittedAt": "2026-12-12T09:30:58.633Z",
+      "seatsHeldUntil": "2026-12-12T09:35:58.633Z",
+      "status": "CONFIRMED",
+      "confirmedAt": "2026-12-12T09:31:04.101Z",
+      "readyAt": "2026-12-12T09:44:04.101Z",
+      "ready": false,
+      "updatedAt": "2026-12-12T09:31:04.101Z"
+    }
+  ],
+  "capacity": 40,
+  "restaurantLocation": {
+    "latitude": 12.882161202585426,
+    "longitude": 75.02952852312856,
+    "updatedAt": "2026-12-12T09:30:42.228Z"
+  }
+}

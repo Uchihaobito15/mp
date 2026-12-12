@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f"><title>Table & Tadka | Pre-order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#customer"><span class="brand-mark">T</span><span>TABLE <i>&</i> TADKA<small>RESTAURANT PRE-ORDER</small></span></a><nav><button class="nav-btn active" data-view="customer">Order food</button><button class="nav-btn" data-view="restaurant">Restaurant dashboard</button></nav><span class="live"><b></b> LIVE SYSTEM</span></header>
+<main>
+  <section id="customerView" class="view">
+    <div class="hero"><div><p class="eyebrow">GOOD FOOD. BETTER TIMING.</p><h1>Your table.<br><em>Your time.</em></h1><p class="hero-copy">Pre-order your favourites, reserve your seats, and arrive when your food is almost ready.</p></div><div class="hero-art"><div class="plate"><span>🥞</span></div><div class="art-note">Freshly made<br><strong>just for you.</strong></div></div></div>
+    <div class="stats-strip"><div><span class="stat-label">SEATS AVAILABLE</span><strong id="availableSeats">—</strong><small>updated instantly</small></div><div><span class="stat-label">TOTAL CAPACITY</span><strong id="totalSeats">—</strong><small>restaurant seating</small></div><div><span class="stat-label">ORDER WINDOW</span><strong>5 min</strong><small>to confirm your hold</small></div></div>
+    <div class="section-heading"><div><p class="eyebrow">STEP 01 — YOUR ORDER</p><h2>What can we make for you?</h2></div><span class="muted">All prices in ₹</span></div>
+    <form id="orderForm" class="order-layout">
+      <div class="menu-panel"><div id="menuGrid" class="menu-grid"></div></div>
+      <aside class="checkout card"><h3>Your details</h3><label for="phone">Mobile number</label><input id="phone" name="phone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required>
+        <label for="people">Number of customers</label><input id="people" name="people" type="number" min="1" max="40" value="2" required>
+        <div class="bill"><div class="bill-row"><span>Food subtotal</span><strong id="subtotal">₹0</strong></div><div class="bill-row"><span>Seat reservation</span><strong>Free</strong></div><div class="bill-total"><span>Estimated total</span><strong id="total">₹0</strong></div></div>
+        <button class="primary full" type="submit" id="submitOrder">Check seats & submit <span>→</span></button><p class="fineprint">Your seats are held temporarily while you review and confirm.</p><div class="location-box"><button type="button" class="secondary full" id="locateMe">◎ Estimate distance & arrival</button><p id="locationResult" class="fineprint">Optional: share your location to estimate distance from the restaurant.</p></div>
+      </aside>
+    </form>
+    <section id="reviewPanel" class="card review hidden"><div class="review-top"><div><p class="eyebrow">STEP 02 — REVIEW & CONFIRM</p><h2>Here's your reservation.</h2></div><span class="status pending">AWAITING CONFIRMATION</span></div><div class="review-grid"><div><span class="stat-label">SEATS AVAILABLE AFTER HOLD</span><strong id="reviewAvailable">—</strong></div><div><span class="stat-label">YOUR PARTY SIZE</span><strong id="reviewPeople">—</strong></div><div><span class="stat-label">HOLD EXPIRES IN</span><strong id="holdCountdown">05:00</strong></div></div><p id="reviewSummary" class="review-summary"></p><div class="actions"><button class="secondary" id="editOrder">Update order</button><button class="danger-outline" id="cancelOrder">Cancel order</button><button class="primary" id="confirmOrder">Confirm reservation <span>→</span></button></div></section>
+    <section id="trackingPanel" class="card tracking hidden"><div class="review-top"><div><p class="eyebrow">YOUR ORDER STATUS</p><h2 id="trackingTitle">Order confirmed.</h2></div><span id="trackingStatus" class="status confirmed">CONFIRMED</span></div><div class="tracking-grid"><div><span class="stat-label">ORDER ID</span><strong id="trackingId">—</strong></div><div><span class="stat-label">ESTIMATED READY TIME</span><strong id="readyTime">—</strong></div><div><span class="stat-label">TIME REMAINING</span><strong id="timeRemaining">—</strong></div></div><div class="progress-track"><div id="progressBar"></div></div><p id="trackingMessage" class="muted">The restaurant has received your order.</p><div id="readyNotice" class="ready-notice hidden">✓ Your food is ready! Please proceed to the restaurant counter.</div></section>
+    <section class="how"><p class="eyebrow">SIMPLE BY DESIGN</p><h2>Order now. Arrive hungry.</h2><div class="how-grid"><div><b>01</b><h3>Choose your food</h3><p>Pick dishes and quantities from the menu.</p></div><div><b>02</b><h3>Secure your seats</h3><p>See live seat availability before confirming.</p></div><div><b>03</b><h3>Track preparation</h3><p>Follow your estimated ready time in real time.</p></div></div></section>
+  </section>
+  <section id="restaurantView" class="view hidden">
+    <div class="dashboard-head"><div><p class="eyebrow">RESTAURANT CONTROL ROOM</p><h1>Good service starts<br><em>behind the scenes.</em></h1><p class="hero-copy">Live orders, seating, and kitchen progress — all in one place.</p></div><div class="capacity-card card"><span class="stat-label">RESTAURANT CAPACITY</span><div class="capacity-value"><strong id="dashAvailable">—</strong><span>/ <span id="dashCapacity">—</span> seats free</span></div><div class="capacity-track"><div id="capacityBar"></div></div><label for="capacityInput">Set total seats</label><div class="capacity-edit"><input id="capacityInput" type="number" min="1" max="500"><button class="secondary" id="saveCapacity">Update</button></div></div></div>
+    <div class="dash-stats"><div class="card"><span class="stat-label">ACTIVE ORDERS</span><strong id="activeCount">0</strong></div><div class="card"><span class="stat-label">SEATS OCCUPIED / HELD</span><strong id="occupiedCount">0</strong></div><div class="card"><span class="stat-label">AWAITING CONFIRMATION</span><strong id="pendingCount">0</strong></div><div class="card"><span class="stat-label">READY TO SERVE</span><strong id="readyCount">0</strong></div></div>
+    <div class="orders-head"><div><p class="eyebrow">LIVE ORDER FEED</p><h2>Customer orders</h2></div><div class="filters"><select id="statusFilter"><option value="ALL">All orders</option><option value="PENDING">Awaiting confirmation</option><option value="CONFIRMED">Confirmed</option><option value="PREPARING">Preparing</option><option value="READY">Ready</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option><option value="EXPIRED">Expired</option></select><button class="secondary" id="refreshBtn">↻ Refresh</button></div></div>
+    <div id="ordersList" class="orders-list"></div>
+    <p class="dashboard-note">Prototype note: this dashboard is not password-protected. Add staff authentication before deploying publicly.</p>
+  </section>
+</main>
+<footer><span>TABLE & TADKA</span><span>Real-time pre-order & seat management</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
